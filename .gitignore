@@ -12,9 +12,7 @@ __pycache__/
 !.env.example
 
 # Training outputs and downloaded datasets
-backend/models/
 backend/data/
-*.joblib
 *.pkl
 
 # Test and tooling caches
