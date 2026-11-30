@@ -13,7 +13,7 @@ MAX_IMAGE_BYTES = 10 * 1024 * 1024
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "m01_svm_color_glcm.joblib"
 app = FastAPI(title="LeafLab Compare API", version="0.1.0")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_origin_regex=r"https://.*\.vercel\.app", allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
 if MODEL_PATH.is_file():
     METHODS["m01_svm_color_glcm"].load(MODEL_PATH)

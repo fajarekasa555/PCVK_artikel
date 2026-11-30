@@ -11,6 +11,7 @@ const setupNotice = document.querySelector('#setupNotice');
 let file = null;
 let modelReady = false;
 let previewUrl = null;
+const API_BASE = 'https://leaflab.fastapicloud.dev';
 
 const heroSlides = [...document.querySelectorAll('.hero-slide')];
 let activeHeroSlide = 0;
@@ -54,7 +55,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 
 async function checkModel() {
   try {
-    const response = await fetch('/api/methods');
+    const response = await fetch(`${API_BASE}/api/methods`);
     if (!response.ok) throw new Error('API tidak tersedia');
     const methods = await response.json();
     const ready = methods.some((method) => method.id === 'm01_svm_color_glcm' && method.ready);
@@ -170,8 +171,8 @@ analyze.addEventListener('click', async () => {
     const form = new FormData();
     form.append('file', file);
     const [predictionResponse, pipelineResponse] = await Promise.all([
-      fetch('/api/predict?methods=m01_svm_color_glcm', { method: 'POST', body: form }),
-      fetch('/api/pipeline/m01_svm_color_glcm', { method: 'POST', body: form }),
+      fetch(`${API_BASE}/api/predict?methods=m01_svm_color_glcm`, { method: 'POST', body: form }),
+      fetch(`${API_BASE}/api/pipeline/m01_svm_color_glcm`, { method: 'POST', body: form }),
     ]);
     const predictionData = await predictionResponse.json();
     const pipelineData = await pipelineResponse.json();
