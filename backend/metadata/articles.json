@@ -1,0 +1,17 @@
+[
+  {
+    "id": "m01_svm_color_glcm",
+    "judul": "Support Vector Machine (SVM) for Tomato Leaf Disease Detection",
+    "penulis": "Ibrahim et al.",
+    "jurnal": "AGRIVITA",
+    "tahun": 2025,
+    "dataset": "250 citra Kaggle (5 kelas tomat x 50): Bacterial Spot, Yellow Leaf Curl Virus, Early Blight, Late Blight, Healthy",
+    "preprocessing": "Contrast adjustment, lalu grayscale",
+    "fitur_model": "Color Moments RGB (mean, std, skewness) + GLCM (contrast, correlation, energy, homogeneity, entropy)",
+    "klasifier": "SVM multi-class one-against-all",
+    "metrik_dilaporkan": {"accuracy_rata_rata_biner": "96%", "accuracy_multikelas_confusion_matrix": "90%", "sensitivity": "90%", "specificity": "97,5%"},
+    "kelebihan": "Menggabungkan fitur warna dan tekstur.",
+    "keterbatasan": "Rasio train/test, kernel, dan parameter tidak dijelaskan; angka paper tidak sama dengan hasil reproduksi.",
+    "hasil_reproduksi": null
+  }
+]

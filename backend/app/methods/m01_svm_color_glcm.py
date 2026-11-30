@@ -1,0 +1,115 @@
+﻿import base64
+import io
+import time
+from pathlib import Path
+
+import joblib
+import numpy as np
+from PIL import Image
+from skimage import color, exposure, util
+from skimage.feature import graycomatrix, graycoprops
+from sklearn.model_selection import GridSearchCV, StratifiedKFold
+from sklearn.multiclass import OneVsRestClassifier
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+
+from .base import BaseMethod
+
+
+class SVMColorGLCM(BaseMethod):
+    meta = {
+        "id": "m01_svm_color_glcm",
+        "nama": "SVM + Color Moments + GLCM",
+        "artikel": "Support Vector Machine (SVM) for Tomato Leaf Disease Detection",
+        "penulis": "Ibrahim et al.",
+        "tahun": 2025,
+        "catatan": "Rekonstruksi: paper tidak menjelaskan rasio train/test, kernel, atau parameter SVM.",
+    }
+
+    def __init__(self):
+        self.model = None
+        self.classes_ = None
+
+    @staticmethod
+    def _rgb(image):
+        arr = np.asarray(image)
+        if arr.ndim == 2:
+            arr = np.stack([arr] * 3, axis=-1)
+        if arr.shape[-1] == 4:
+            arr = arr[..., :3]
+        if arr.ndim != 3 or arr.shape[-1] != 3:
+            raise ValueError("Citra harus memiliki kanal RGB.")
+        return util.img_as_float32(arr)
+
+    @classmethod
+    def extract_features(cls, image):
+        rgb = cls._rgb(image)
+        enhanced = np.stack([exposure.rescale_intensity(rgb[..., c], in_range="image", out_range=(0, 1)) for c in range(3)], axis=-1)
+        features = []
+        for channel in range(3):
+            values = enhanced[..., channel].ravel().astype(np.float64)
+            mean = values.mean()
+            std = values.std()
+            skewness = np.mean((values - mean) ** 3) / (std ** 3) if std > 1e-12 else 0.0
+            features.extend([mean, std, skewness])
+        gray = color.rgb2gray(enhanced)
+        gray8 = util.img_as_ubyte(gray)
+        glcm = graycomatrix(gray8, distances=[1], angles=np.deg2rad([0, 45, 90, 135]), levels=256, symmetric=True, normed=True)
+        features.extend(float(graycoprops(glcm, prop).mean()) for prop in ("contrast", "correlation", "energy", "homogeneity"))
+        probabilities = glcm[:, :, 0, :]
+        entropies = -np.sum(np.where(probabilities > 0, probabilities * np.log2(np.maximum(probabilities, 1e-12)), 0), axis=(0, 1))
+        features.append(float(entropies.mean()))
+        return np.asarray(features, dtype=np.float64)
+
+    @staticmethod
+    def _steps(image):
+        rgb = SVMColorGLCM._rgb(image)
+        enhanced = np.stack([exposure.rescale_intensity(rgb[..., c], in_range="image", out_range=(0, 1)) for c in range(3)], axis=-1)
+        gray = color.rgb2gray(enhanced)
+        return [("Citra asli", rgb), ("Contrast adjustment", enhanced), ("Grayscale", gray)]
+
+    @staticmethod
+    def _image_base64(array):
+        arr = np.asarray(np.clip(array * (255 if array.max() <= 1 else 1), 0, 255), dtype=np.uint8)
+        if arr.ndim == 2:
+            pil = Image.fromarray(arr, mode="L")
+        else:
+            pil = Image.fromarray(arr, mode="RGB")
+        output = io.BytesIO()
+        pil.save(output, format="PNG")
+        return "data:image/png;base64," + base64.b64encode(output.getvalue()).decode("ascii")
+
+    def pipeline_steps(self, image):
+        return [{"name": name, "image_base64": self._image_base64(array)} for name, array in self._steps(image)]
+
+    def fit(self, images, labels) -> None:
+        X = np.vstack([self.extract_features(image) for image in images])
+        y = np.asarray(labels)
+        estimator = Pipeline([("scaler", StandardScaler()), ("classifier", OneVsRestClassifier(SVC(kernel="rbf", probability=True)))])
+        counts = np.unique(y, return_counts=True)[1]
+        folds = min(3, int(counts.min()))
+        if folds < 2:
+            estimator.set_params(classifier__estimator__C=1.0, classifier__estimator__gamma="scale")
+            self.model = estimator.fit(X, y)
+        else:
+            cv = StratifiedKFold(n_splits=folds, shuffle=True, random_state=42)
+            search = GridSearchCV(estimator, {"classifier__estimator__C": [0.1, 1, 10], "classifier__estimator__gamma": ["scale", 0.01, 0.1]}, cv=cv, scoring="f1_macro", n_jobs=-1)
+            self.model = search.fit(X, y).best_estimator_
+        self.classes_ = self.model.classes_
+
+    def predict(self, image) -> dict:
+        if self.model is None:
+            raise RuntimeError("Model belum dilatih. Jalankan benchmark setelah menyiapkan dataset.")
+        start = time.perf_counter()
+        features = self.extract_features(image).reshape(1, -1)
+        probabilities = self.model.predict_proba(features)[0]
+        label = self.model.predict(features)[0]
+        return {"label": str(label), "scores": {str(c): float(p) for c, p in zip(self.classes_, probabilities)}, "latency_ms": (time.perf_counter() - start) * 1000}
+
+    def save(self, path: str | Path) -> None:
+        joblib.dump({"model": self.model, "classes": self.classes_}, path)
+
+    def load(self, path: str | Path) -> None:
+        artifact = joblib.load(path)
+        self.model, self.classes_ = artifact["model"], artifact["classes"]
