@@ -2,16 +2,30 @@
   {
     "id": "m01_svm_color_glcm",
     "judul": "Support Vector Machine (SVM) for Tomato Leaf Disease Detection",
-    "penulis": "Ibrahim et al.",
-    "jurnal": "AGRIVITA",
+    "penulis": "Shafaf Ibrahim, Nur Afiqah Mohd Fuad, Nor Azura Md Ghani, Raihah Aminuddin, dan Budi Sunarko",
+    "jurnal": "AGRIVITA Journal of Agricultural Science, 47(2), 338-353",
     "tahun": 2025,
-    "dataset": "250 citra Kaggle (5 kelas tomat x 50): Bacterial Spot, Yellow Leaf Curl Virus, Early Blight, Late Blight, Healthy",
-    "preprocessing": "Contrast adjustment, lalu grayscale",
-    "fitur_model": "Color Moments RGB (mean, std, skewness) + GLCM (contrast, correlation, energy, homogeneity, entropy)",
-    "klasifier": "SVM multi-class one-against-all",
-    "metrik_dilaporkan": {"accuracy_rata_rata_biner": "96%", "accuracy_multikelas_confusion_matrix": "90%", "sensitivity": "90%", "specificity": "97,5%"},
+    "doi": "10.17503/agrivita.v47i2.3746",
+    "dataset": "250 citra Kaggle: 5 kelas x 50 (Bacterial Spot, Yellow Leaf Curl Virus, Early Blight, Late Blight, Healthy)",
+    "preprocessing": "Contrast Adjustment, kemudian grayscale untuk ekstraksi tekstur",
+    "fitur_model": "Color Moments RGB (mean, standard deviation, skewness) + GLCM (contrast, correlation, energy, homogeneity, entropy)",
+    "glcm": "Empat arah: 0, 45, 90, dan 135 derajat",
+    "klasifier": "SVM multi-kelas one-against-all (5 classifier biner)",
+    "metrik_dilaporkan": {"akurasi_rata_rata": "96%", "sensitivity_rata_rata": "90%", "specificity_rata_rata": "97,5%"},
+    "dataset_aplikasi": "2.500 citra seimbang (500 per kelas) diambil dari dataset Kaggle emmarex/plantdisease dengan seed 42",
+    "hasil_reproduksi": {
+      "evaluasi": "Holdout stratified 80/20, random_state=42; sampel per kelas dipilih dengan seed 42",
+      "data_latih": 2000,
+      "data_uji": 500,
+      "akurasi": 0.862,
+      "macro_precision": 0.866,
+      "macro_recall": 0.862,
+      "macro_f1": 0.862,
+      "kelas_urut": ["Bacterial Spot", "Early Blight", "Healthy", "Late Blight", "Yellow Leaf Curl Virus"],
+      "confusion_matrix": [[87, 6, 1, 2, 4], [5, 84, 0, 7, 4], [0, 2, 98, 0, 0], [4, 20, 1, 72, 3], [3, 4, 0, 3, 90]]
+    },
+    "catatan_reproduksi": "Implementasi ini memakai rescale_intensity per kanal, StandardScaler, SVM RBF dan grid search. Artikel menyebut Contrast Adjustment dan one-against-all, tetapi tidak merinci kernel atau parameter SVM; hasil reproduksi bukan pembanding langsung dengan hasil artikel.",
     "kelebihan": "Menggabungkan fitur warna dan tekstur.",
-    "keterbatasan": "Rasio train/test, kernel, dan parameter tidak dijelaskan; angka paper tidak sama dengan hasil reproduksi.",
-    "hasil_reproduksi": null
+    "keterbatasan": "Protokol pembagian train/test paper tidak dijelaskan rinci; metrik reproduksi dihitung pada holdout terpisah dari subset 2.500 citra."
   }
 ]

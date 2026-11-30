@@ -10,7 +10,7 @@ from PIL import Image, UnidentifiedImageError
 
 DATASET_HANDLE = "emmarex/plantdisease"
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
-SAMPLES_PER_CLASS = 50
+SAMPLES_PER_CLASS = 500
 RANDOM_SEED = 42
 
 # Canonical output labels are deliberately limited to the five tomato classes

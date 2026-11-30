@@ -30,6 +30,7 @@ class SVMColorGLCM(BaseMethod):
     def __init__(self):
         self.model = None
         self.classes_ = None
+        self.class_profiles_ = {}
 
     @staticmethod
     def _rgb(image):
@@ -83,6 +84,14 @@ class SVMColorGLCM(BaseMethod):
     def pipeline_steps(self, image):
         return [{"name": name, "image_base64": self._image_base64(array)} for name, array in self._steps(image)]
 
+    @classmethod
+    def feature_details(cls, image):
+        """Return named feature values for the explanatory UI."""
+        values = cls.extract_features(image)
+        names = [f"{channel} {stat}" for channel in "RGB" for stat in ("mean", "std", "skewness")]
+        names.extend(["GLCM contrast", "GLCM correlation", "GLCM energy", "GLCM homogeneity", "GLCM entropy"])
+        return [{"name": name, "value": float(value)} for name, value in zip(names, values)]
+
     def fit(self, images, labels) -> None:
         X = np.vstack([self.extract_features(image) for image in images])
         y = np.asarray(labels)
@@ -94,9 +103,17 @@ class SVMColorGLCM(BaseMethod):
             self.model = estimator.fit(X, y)
         else:
             cv = StratifiedKFold(n_splits=folds, shuffle=True, random_state=42)
-            search = GridSearchCV(estimator, {"classifier__estimator__C": [0.1, 1, 10], "classifier__estimator__gamma": ["scale", 0.01, 0.1]}, cv=cv, scoring="f1_macro", n_jobs=-1)
+            search = GridSearchCV(estimator, {"classifier__estimator__C": [0.1, 1, 10], "classifier__estimator__gamma": ["scale", 0.01, 0.1]}, cv=cv, scoring="f1_macro", n_jobs=1)
             self.model = search.fit(X, y).best_estimator_
         self.classes_ = self.model.classes_
+        self.class_profiles_ = {
+            str(label): {
+                "q1": np.percentile(X[y == label], 25, axis=0),
+                "median": np.median(X[y == label], axis=0),
+                "q3": np.percentile(X[y == label], 75, axis=0),
+            }
+            for label in self.classes_
+        }
 
     def predict(self, image) -> dict:
         if self.model is None:
@@ -105,11 +122,38 @@ class SVMColorGLCM(BaseMethod):
         features = self.extract_features(image).reshape(1, -1)
         probabilities = self.model.predict_proba(features)[0]
         label = self.model.predict(features)[0]
-        return {"label": str(label), "scores": {str(c): float(p) for c, p in zip(self.classes_, probabilities)}, "latency_ms": (time.perf_counter() - start) * 1000}
+        scores = {str(c): float(p) for c, p in zip(self.classes_, probabilities)}
+        explanation = self.explain_features(features[0], str(label), scores[str(label)])
+        return {"label": str(label), "scores": scores, "explanation": explanation, "latency_ms": (time.perf_counter() - start) * 1000}
+
+    def explain_features(self, features, label, score):
+        names = [f"{channel} {stat}" for channel in "RGB" for stat in ("mean", "std", "skewness")]
+        names.extend(["GLCM contrast", "GLCM correlation", "GLCM energy", "GLCM homogeneity", "GLCM entropy"])
+        profile = self.class_profiles_.get(label)
+        if profile is None:
+            return {"summary": f"Skor SVM tertinggi adalah untuk kelas {label} ({score:.1%}). Rincian profil fitur belum tersedia." , "features": []}
+
+        q1, median, q3 = profile["q1"], profile["median"], profile["q3"]
+        width = np.maximum(q3 - q1, 1e-6)
+        deviation = np.abs(features - median) / width
+        closest = np.argsort(deviation)[:3]
+        in_range = int(np.sum((features >= q1) & (features <= q3)))
+        items = [{
+            "name": names[i],
+            "value": float(features[i]),
+            "q1": float(q1[i]),
+            "q3": float(q3[i]),
+            "within_range": bool(q1[i] <= features[i] <= q3[i]),
+        } for i in closest]
+        return {
+            "summary": f"Kombinasi fitur mendapat skor SVM tertinggi untuk {label} ({score:.1%}). {in_range} dari 14 fitur berada dalam rentang tengah sampel latih kelas ini.",
+            "features": items,
+        }
 
     def save(self, path: str | Path) -> None:
-        joblib.dump({"model": self.model, "classes": self.classes_}, path)
+        joblib.dump({"model": self.model, "classes": self.classes_, "class_profiles": self.class_profiles_}, path)
 
     def load(self, path: str | Path) -> None:
         artifact = joblib.load(path)
         self.model, self.classes_ = artifact["model"], artifact["classes"]
+        self.class_profiles_ = artifact.get("class_profiles", {})

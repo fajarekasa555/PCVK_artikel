@@ -58,7 +58,11 @@ async def pipeline(method_id: str, file: UploadFile = File(...)):
     if method_id not in METHODS:
         raise HTTPException(status_code=404, detail="Metode tidak ditemukan.")
     image = decode_image(await file.read(MAX_IMAGE_BYTES + 1))
-    return {"method_id": method_id, "steps": METHODS[method_id].pipeline_steps(image)}
+    method = METHODS[method_id]
+    result = {"method_id": method_id, "steps": method.pipeline_steps(image)}
+    if hasattr(method, "feature_details"):
+        result["features"] = method.feature_details(image)
+    return result
 
 
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
