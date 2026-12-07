@@ -26,12 +26,25 @@ datasetGalleryPanel.innerHTML = `
     <span id="datasetGalleryCount" class="dataset-gallery-count">Memuat dataset...</span>
     <button id="datasetGalleryNext" type="button">Berikutnya</button>
   </div>`;
+const datasetComparisonPanel = document.createElement('section');
+datasetComparisonPanel.className = 'dataset-comparison';
+datasetComparisonPanel.innerHTML = `
+  <div class="dataset-comparison-head">
+    <div><span class="dataset-gallery-kicker">EKSPERIMEN DATASET · CHART.JS</span><h3>Perubahan fitur: 3 citra per kelas</h3><p>Bandingkan 15 citra pada satu garis kontinu; warna titik membedakan kelas.</p></div>
+    <div id="datasetComparisonLegend" class="dataset-comparison-legend" aria-label="Legenda kelas"></div>
+  </div>
+  <div id="datasetComparisonSamples" class="dataset-comparison-samples" aria-label="15 citra percobaan"></div>
+  <div id="datasetComparisonPlots" class="dataset-comparison-plots" aria-live="polite"></div>`;
 document.querySelector('.lab-grid').before(datasetGalleryPanel);
+datasetGalleryPanel.after(datasetComparisonPanel);
 const datasetGalleryGrid = document.querySelector('#datasetGalleryGrid');
 const datasetGalleryFilter = document.querySelector('#datasetGalleryFilter');
 const datasetGalleryCount = document.querySelector('#datasetGalleryCount');
 const datasetGalleryPrevious = document.querySelector('#datasetGalleryPrevious');
 const datasetGalleryNext = document.querySelector('#datasetGalleryNext');
+const datasetComparisonLegend = document.querySelector('#datasetComparisonLegend');
+const datasetComparisonSamples = document.querySelector('#datasetComparisonSamples');
+const datasetComparisonPlots = document.querySelector('#datasetComparisonPlots');
 const datasetGalleryPageSize = 20;
 let datasetGalleryItems = [];
 let datasetGalleryPage = 0;
@@ -39,6 +52,20 @@ let file = null;
 let modelReady = false;
 let previewUrl = null;
 const API_BASE = 'https://leaflab.fastapicloud.dev';
+const comparisonColors = {
+  'Bacterial Spot': '#54845c',
+  'Yellow Leaf Curl Virus': '#c39125',
+  'Early Blight': '#c46b48',
+  'Late Blight': '#7959a5',
+  Healthy: '#4f9a9b',
+};
+const comparisonClassCodes = {
+  'Bacterial Spot': 'BS',
+  'Yellow Leaf Curl Virus': 'YLCV',
+  'Early Blight': 'EB',
+  'Late Blight': 'LB',
+  Healthy: 'H',
+};
 
 const heroSlides = [...document.querySelectorAll('.hero-slide')];
 let activeHeroSlide = 0;
@@ -69,7 +96,7 @@ function updateDatasetGallery() {
   datasetGalleryGrid.replaceChildren(...visible.map((item) => {
     const card = document.createElement('button');
     card.type = 'button';
-    card.className = 'dataset-gallery-card';
+    card.className = 'dataset-gallery-card dataset-image-choice';
     card.dataset.image = item.image;
     card.dataset.label = item.label;
     card.dataset.id = item.id;
@@ -112,12 +139,121 @@ async function loadDatasetGallery() {
   updateDatasetGallery();
 }
 
+function createComparisonChart(featureName, items) {
+  const values = items.map((item) => {
+    const feature = item.features.find((entry) => entry.name === featureName);
+    if (!feature || !Number.isFinite(feature.standardized_value)) {
+      throw new Error(`Nilai standar fitur ${featureName} tidak tersedia.`);
+    }
+    return feature.standardized_value;
+  });
+  const min = Math.min(0, ...values);
+  const max = Math.max(0, ...values);
+  const padding = Math.max((max - min) * 0.12, 0.25);
+  const card = document.createElement('article');
+  card.className = 'dataset-comparison-chart';
+  const title = document.createElement('h4');
+  title.textContent = featureName;
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', `${featureName}, perbandingan z-score 15 citra`);
+  card.append(title, canvas);
+  new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels: items.map((item) => `${comparisonClassCodes[item.label]}-${item.trial}`),
+      datasets: [{
+        data: values,
+        borderColor: '#536250',
+        backgroundColor: '#536250',
+        borderWidth: 1.5,
+        tension: 0.25,
+        pointRadius: 2,
+        pointHoverRadius: 4,
+        pointBackgroundColor: items.map((item) => comparisonColors[item.label]),
+        pointBorderColor: items.map((item) => comparisonColors[item.label]),
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: (context) => {
+              const item = items[context[0].dataIndex];
+              return `${item.label} · percobaan ${item.trial}`;
+            },
+            label: (context) => `z-score: ${context.parsed.y.toFixed(2)}`,
+          },
+        },
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { autoSkip: true, maxTicksLimit: 5, maxRotation: 0, font: { size: 7 } },
+        },
+        y: {
+          min: min - padding,
+          max: max + padding,
+          grid: { color: '#e4e9e1' },
+          ticks: { maxTicksLimit: 3, font: { size: 7 } },
+        },
+      },
+    },
+  });
+  return card;
+}
+
+async function loadDatasetComparison() {
+  if (typeof Chart === 'undefined') throw new Error('Plugin grafik Chart.js tidak berhasil dimuat.');
+  const response = await fetch('/dataset-gallery/comparison.json');
+  if (!response.ok) throw new Error(`Data grafik percobaan gagal dimuat (${response.status}).`);
+  const comparison = await response.json();
+  if (!Array.isArray(comparison.classes) || !Array.isArray(comparison.items) || comparison.items.length !== 15) {
+    throw new Error('Data grafik percobaan tidak valid.');
+  }
+  datasetComparisonLegend.replaceChildren(...comparison.classes.map((label) => {
+    const item = document.createElement('span');
+    item.className = 'dataset-comparison-legend-item';
+    item.style.setProperty('--class-color', comparisonColors[label]);
+    item.textContent = label;
+    return item;
+  }));
+  datasetComparisonSamples.replaceChildren(...comparison.items.map((item) => {
+    const sample = document.createElement('button');
+    sample.type = 'button';
+    sample.className = 'dataset-comparison-sample dataset-image-choice';
+    sample.dataset.image = item.image;
+    sample.dataset.label = item.label;
+    sample.dataset.id = item.id;
+    sample.title = `${item.label} — percobaan ${item.trial} (${item.id})`;
+    sample.setAttribute('aria-label', sample.title);
+    const image = document.createElement('img');
+    image.src = item.image;
+    image.alt = '';
+    image.loading = 'lazy';
+    const caption = document.createElement('span');
+    caption.textContent = `${comparisonClassCodes[item.label]}-${item.trial}`;
+    sample.append(image, caption);
+    return sample;
+  }));
+  const featureNames = comparison.items[0].features.map((feature) => feature.name);
+  datasetComparisonPlots.replaceChildren(...featureNames.map((name) => createComparisonChart(name, comparison.items)));
+}
+
 document.addEventListener('visibilitychange', startHeroRotation);
 showHeroSlide(0);
 startHeroRotation();
 loadDatasetGallery().catch((error) => {
   datasetGalleryGrid.textContent = error.message;
   datasetGalleryCount.textContent = 'Galeri tidak tersedia';
+});
+loadDatasetComparison().catch((error) => {
+  datasetComparisonPlots.textContent = error.message;
+  datasetComparisonPlots.setAttribute('role', 'status');
 });
 
 const revealTargets = document.querySelectorAll('.step-card, .formula-card, .research-stats > div, .process-card');
@@ -178,7 +314,7 @@ function selectFile(candidate) {
   selected.textContent = file.name;
   analyze.disabled = !modelReady;
   resetButton.disabled = false;
-  document.querySelectorAll('.dataset-gallery-card.selected').forEach((card) => card.classList.remove('selected'));
+  document.querySelectorAll('.dataset-image-choice.selected').forEach((card) => card.classList.remove('selected'));
   clearResult();
 }
 
@@ -193,7 +329,7 @@ function resetExperiment() {
   selected.textContent = 'Belum ada gambar dipilih';
   analyze.disabled = !modelReady;
   resetButton.disabled = true;
-  document.querySelectorAll('.dataset-gallery-card.selected').forEach((card) => card.classList.remove('selected'));
+  document.querySelectorAll('.dataset-image-choice.selected').forEach((card) => card.classList.remove('selected'));
   clearResult();
   state.textContent = 'MENUNGGU CITRA';
 }
@@ -247,19 +383,29 @@ function renderFeaturePlot(features) {
 input.addEventListener('change', () => selectFile(input.files[0]));
 resetButton.addEventListener('click', resetExperiment);
 document.querySelector('#browseButton').addEventListener('click', () => input.click());
-datasetGalleryGrid.addEventListener('click', async (event) => {
-  const card = event.target.closest('.dataset-gallery-card');
-  if (!card) return;
+async function selectDatasetImage(card) {
   try {
     const response = await fetch(card.dataset.image);
     if (!response.ok) throw new Error('Citra dataset tidak dapat dimuat.');
     const blob = await response.blob();
     const filename = card.dataset.image.split('/').pop();
     selectFile(new File([blob], filename, { type: blob.type || 'image/jpeg' }));
-    card.classList.add('selected');
+    document.querySelectorAll('.dataset-image-choice').forEach((item) => {
+      item.classList.toggle('selected', item.dataset.id === card.dataset.id);
+    });
   } catch (error) {
     showError(error.message);
   }
+}
+datasetGalleryGrid.addEventListener('click', async (event) => {
+  const card = event.target.closest('.dataset-gallery-card');
+  if (!card) return;
+  await selectDatasetImage(card);
+});
+datasetComparisonSamples.addEventListener('click', async (event) => {
+  const card = event.target.closest('.dataset-comparison-sample');
+  if (!card) return;
+  await selectDatasetImage(card);
 });
 datasetGalleryFilter.addEventListener('change', () => {
   datasetGalleryPage = 0;

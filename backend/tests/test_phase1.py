@@ -58,6 +58,25 @@ def test_dataset_gallery_contains_250_balanced_images():
     assert all((gallery_root.parent / item["image"].lstrip("/").replace("/", "\\")).is_file() for item in manifest["items"])
 
 
+def test_dataset_comparison_contains_three_feature_samples_per_class():
+    import json
+    from collections import Counter
+
+    gallery_root = Path(__file__).resolve().parents[2] / "frontend" / "dataset-gallery"
+    manifest = json.loads((gallery_root / "manifest.json").read_text(encoding="utf-8"))
+    comparison = json.loads((gallery_root / "comparison.json").read_text(encoding="utf-8"))
+    counts = Counter(item["label"] for item in comparison["items"])
+
+    assert len(comparison["items"]) == 15
+    assert counts == {label: 3 for label in manifest["classes"]}
+    assert all(len(item["features"]) == 14 for item in comparison["items"])
+    assert all(
+        np.isfinite(feature["standardized_value"])
+        for item in comparison["items"]
+        for feature in item["features"]
+    )
+
+
 def test_predict_endpoint_handles_untrained_model():
     image = np.zeros((8, 8, 3), dtype=np.uint8)
     output = io_bytes_png(image)

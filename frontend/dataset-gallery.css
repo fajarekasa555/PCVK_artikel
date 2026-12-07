@@ -129,8 +129,136 @@
   font-size: 8px;
 }
 
+.dataset-comparison {
+  margin: 14px 0 20px;
+  padding: 15px;
+  border: 1px solid #e3e8de;
+  background: #fff;
+}
+
+.dataset-comparison-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dataset-comparison-head h3 {
+  margin: 5px 0 0;
+  font: 700 14px var(--display);
+}
+
+.dataset-comparison-head p {
+  margin: 4px 0 0;
+  color: #788276;
+  font-size: 8px;
+}
+
+.dataset-comparison-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px 9px;
+  max-width: 55%;
+  padding-top: 3px;
+}
+
+.dataset-comparison-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #65705f;
+  font-size: 7px;
+  white-space: nowrap;
+}
+
+.dataset-comparison-legend-item::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--class-color);
+  content: "";
+}
+
+.dataset-comparison-samples {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 9px;
+}
+
+.dataset-comparison-sample {
+  min-width: 0;
+  padding: 3px;
+  border: 1px solid #e7ebe3;
+  background: #fbfcf8;
+  color: #536250;
+  font: 600 7px var(--body);
+  cursor: pointer;
+}
+
+.dataset-comparison-sample:hover,
+.dataset-comparison-sample:focus-visible,
+.dataset-comparison-sample.selected {
+  border-color: #648650;
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(100 134 80 / 14%);
+}
+
+.dataset-comparison-sample img {
+  display: block;
+  width: 100%;
+  height: 38px;
+  object-fit: cover;
+  background: #f0f2ec;
+}
+
+.dataset-comparison-sample span {
+  display: block;
+  padding-top: 3px;
+  text-align: center;
+}
+
+.dataset-comparison-plots {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dataset-comparison-chart {
+  min-width: 0;
+  padding: 5px 4px 2px;
+  border: 1px solid #edf0e9;
+  background: #fcfdfb;
+}
+
+.dataset-comparison-chart h4 {
+  overflow: hidden;
+  margin: 0;
+  color: #536250;
+  font-size: 7px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dataset-comparison-chart canvas {
+  display: block;
+  width: 100% !important;
+  height: 54px !important;
+}
+
 @media (max-width: 900px) {
   .dataset-gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .dataset-comparison-samples {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .dataset-comparison-plots {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
@@ -146,5 +274,22 @@
 
   .dataset-gallery-card img {
     height: 120px;
+  }
+
+  .dataset-comparison {
+    padding: 11px;
+  }
+
+  .dataset-comparison-head {
+    flex-direction: column;
+  }
+
+  .dataset-comparison-legend {
+    justify-content: flex-start;
+    max-width: 100%;
+  }
+
+  .dataset-comparison-plots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
