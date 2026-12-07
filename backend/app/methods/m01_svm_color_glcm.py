@@ -18,6 +18,7 @@ from .base import BaseMethod
 
 
 class SVMColorGLCM(BaseMethod):
+    MIN_PROFILE_SUPPORT = 3
     meta = {
         "id": "m01_svm_color_glcm",
         "nama": "SVM + Color Moments + GLCM",
@@ -123,21 +124,41 @@ class SVMColorGLCM(BaseMethod):
         probabilities = self.model.predict_proba(features)[0]
         svm_label = str(self.model.predict(features)[0])
         scores = {str(c): float(p) for c, p in zip(self.classes_, probabilities)}
+        profile_supports = {
+            class_name: int(np.sum((features[0] >= profile["q1"]) & (features[0] <= profile["q3"])))
+            for class_name, profile in self.class_profiles_.items()
+        }
         label = svm_label
         profile_support = None
         if svm_label == "Early Blight":
-            early_profile = self.class_profiles_.get("Early Blight")
-            late_profile = self.class_profiles_.get("Late Blight")
-            if early_profile is not None and late_profile is not None:
-                early_support = int(np.sum((features[0] >= early_profile["q1"]) & (features[0] <= early_profile["q3"])))
-                late_support = int(np.sum((features[0] >= late_profile["q1"]) & (features[0] <= late_profile["q3"])))
+            if "Early Blight" in profile_supports and "Late Blight" in profile_supports:
+                early_support = profile_supports["Early Blight"]
+                late_support = profile_supports["Late Blight"]
                 # Ignore small overlaps; only correct a clear profile mismatch.
                 if late_support >= early_support + 3:
                     label = "Late Blight"
                     profile_support = (early_support, late_support)
 
-        explanation = self.explain_features(features[0], str(label), scores[str(label)])
-        if profile_support:
+        candidate_label = label
+        uncertain = (
+            candidate_label in profile_supports
+            and profile_supports[candidate_label] < self.MIN_PROFILE_SUPPORT
+        )
+        if uncertain:
+            explanation = self.explain_features(
+                features[0], candidate_label, scores[candidate_label]
+            )
+            support = profile_supports[candidate_label]
+            explanation["summary"] = (
+                f"SVM memberi skor tertinggi untuk {svm_label} ({scores[svm_label]:.1%}), "
+                f"tetapi hanya {support} dari 14 fitur berada dalam rentang tengah "
+                f"profil {candidate_label} (batas minimum {self.MIN_PROFILE_SUPPORT}). "
+                "Hasil ditandai Tidak yakin karena gambar kurang cocok dengan data latih."
+            )
+            label = "Tidak yakin"
+        else:
+            explanation = self.explain_features(features[0], str(label), scores[str(label)])
+        if profile_support and not uncertain:
             early_support, late_support = profile_support
             explanation["summary"] = (
                 f"SVM memilih Early Blight ({scores['Early Blight']:.1%}), tetapi kecocokan profil fitur "
@@ -148,6 +169,7 @@ class SVMColorGLCM(BaseMethod):
         return {
             "label": str(label),
             "svm_label": svm_label,
+            "uncertain": uncertain,
             "scores": scores,
             "explanation": explanation,
             "latency_ms": (time.perf_counter() - start) * 1000,

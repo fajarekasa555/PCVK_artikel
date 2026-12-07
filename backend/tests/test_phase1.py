@@ -50,6 +50,24 @@ def test_early_blight_sample_remains_early_blight():
         result = METHODS["m01_svm_color_glcm"].predict(np.asarray(image.convert("RGB")))
 
     assert result["label"] == "Early Blight"
+    assert result["uncertain"] is False
+
+
+def test_healthy_sample_remains_healthy():
+    sample_path = Path(__file__).resolve().parents[2] / "frontend" / "samples" / "healthy.jpg"
+    with Image.open(sample_path) as image:
+        result = METHODS["m01_svm_color_glcm"].predict(np.asarray(image.convert("RGB")))
+
+    assert result["label"] == "Healthy"
+    assert result["uncertain"] is False
+
+
+def test_out_of_profile_image_is_marked_uncertain():
+    image = np.full((32, 32, 3), 255, dtype=np.uint8)
+    result = METHODS["m01_svm_color_glcm"].predict(image)
+
+    assert result["label"] == "Tidak yakin"
+    assert result["uncertain"] is True
 
 
 def io_bytes_png(image):

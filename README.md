@@ -48,6 +48,8 @@ Ke-14 fitur distandarisasi menggunakan `StandardScaler`, lalu diberikan ke SVM d
 
 Implementasi juga memiliki aturan tambahan untuk pasangan Early Blight/Late Blight: jika SVM memprediksi Early Blight tetapi profil fitur Late Blight lebih cocok dengan selisih yang ditentukan, label dapat dikoreksi menjadi Late Blight. Skor yang ditampilkan adalah skor probabilitas keluaran model, bukan jaminan diagnosis.
 
+Jika kurang dari 3 dari 14 fitur berada dalam rentang tengah (Q1-Q3) kelas kandidat, aplikasi menandai hasil sebagai **Tidak yakin** dan tetap memperlihatkan skor SVM mentah. Ini mencegah gambar yang sangat berbeda dari profil data latih dipastikan sebagai salah satu penyakit; aturan ini adalah pengaman berbasis profil fitur, bukan kelas keenam yang dilatih.
+
 ### Dataset dan hasil
 
 | Eksperimen | Jumlah data | Hasil yang dilaporkan |
