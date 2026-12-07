@@ -145,7 +145,13 @@ class SVMColorGLCM(BaseMethod):
                 f"dibanding {early_support} untuk Early Blight). Prediksi dikoreksi ke Late Blight; "
                 f"skor SVM kelas terpilih {scores['Late Blight']:.1%}."
             )
-        return {"label": str(label), "scores": scores, "explanation": explanation, "latency_ms": (time.perf_counter() - start) * 1000}
+        return {
+            "label": str(label),
+            "svm_label": svm_label,
+            "scores": scores,
+            "explanation": explanation,
+            "latency_ms": (time.perf_counter() - start) * 1000,
+        }
 
     def explain_features(self, features, label, score):
         names = [f"{channel} {stat}" for channel in "RGB" for stat in ("mean", "std", "skewness")]

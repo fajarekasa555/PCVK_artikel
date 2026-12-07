@@ -180,8 +180,13 @@ analyze.addEventListener('click', async () => {
     if (!pipelineResponse.ok) throw new Error(pipelineData.detail || 'Tahap pemrosesan gagal ditampilkan.');
     const result = predictionData.results?.[0];
     if (!result || result.error) throw new Error(result?.error || 'Model tidak menghasilkan prediksi.');
-    const confidence = result.scores?.[result.label] ?? Math.max(...Object.values(result.scores || {}));
+    const svmLabel = result.svm_label || result.label;
+    const labelWasCorrected = svmLabel !== result.label;
+    const confidence = result.scores?.[svmLabel] ?? Math.max(...Object.values(result.scores || {}));
     document.querySelector('#predictedLabel').textContent = result.label.replaceAll('_', ' ');
+    document.querySelector('.confidence-line span').textContent = labelWasCorrected
+      ? `Skor SVM sebelum koreksi (${svmLabel})`
+      : 'Skor SVM pada kelas terpilih';
     document.querySelector('#confidenceValue').textContent = `${(confidence * 100).toFixed(1)}%`;
     document.querySelector('#confidenceBar').style.width = `${Math.max(0, Math.min(100, confidence * 100))}%`;
     const explanation = result.explanation || {};

@@ -44,7 +44,7 @@ Gabungan 9 fitur warna dan 5 fitur tekstur menjadi **14 angka per gambar**. Fitu
 
 ### Klasifikasi dan keluaran
 
-Ke-14 fitur distandarisasi menggunakan `StandardScaler`, lalu diberikan ke SVM dengan kernel RBF. Model memakai strategi one-vs-rest untuk membedakan lima kelas. Parameter SVM dipilih dengan cross-validation pada data latih. Aplikasi menampilkan kelas prediksi, skor kelas terpilih, nilai fitur, ringkasan pembanding fitur, serta gambar asli, hasil penyesuaian kontras, dan grayscale.
+Ke-14 fitur distandarisasi menggunakan `StandardScaler`, lalu diberikan ke SVM dengan kernel RBF. Model memakai strategi one-vs-rest untuk membedakan lima kelas. Parameter SVM dipilih dengan cross-validation pada data latih. Aplikasi menampilkan kelas prediksi, skor SVM, nilai fitur, ringkasan pembanding fitur, serta gambar asli, hasil penyesuaian kontras, dan grayscale. Jika label Early Blight dikoreksi menjadi Late Blight berdasarkan profil fitur, skor yang ditampilkan adalah skor prediksi awal SVM; ringkasan juga menyebutkan skor SVM untuk Late Blight. Skor tidak dinaikkan agar sesuai label koreksi.
 
 Implementasi juga memiliki aturan tambahan untuk pasangan Early Blight/Late Blight: jika SVM memprediksi Early Blight tetapi profil fitur Late Blight lebih cocok dengan selisih yang ditentukan, label dapat dikoreksi menjadi Late Blight. Skor yang ditampilkan adalah skor probabilitas keluaran model, bukan jaminan diagnosis.
 
