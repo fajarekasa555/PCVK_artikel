@@ -1,5 +1,8 @@
-﻿from fastapi.testclient import TestClient
+﻿from pathlib import Path
+
+from fastapi.testclient import TestClient
 import numpy as np
+from PIL import Image
 
 from app.main import app
 from app.methods.m01_svm_color_glcm import SVMColorGLCM
@@ -30,6 +33,22 @@ def test_predict_endpoint_handles_untrained_model():
     response = TestClient(app).post("/api/predict", files={"file": ("leaf.png", output, "image/png")})
     assert response.status_code == 200
     assert "error" in response.json()["results"][0]
+
+
+def test_late_blight_sample_is_not_mislabeled_as_early_blight():
+    sample_path = Path(__file__).resolve().parents[2] / "frontend" / "samples" / "late-blight.jpg"
+    with Image.open(sample_path) as image:
+        result = METHODS["m01_svm_color_glcm"].predict(np.asarray(image.convert("RGB")))
+
+    assert result["label"] == "Late Blight"
+
+
+def test_early_blight_sample_remains_early_blight():
+    sample_path = Path(__file__).resolve().parents[2] / "frontend" / "samples" / "early-blight.jpg"
+    with Image.open(sample_path) as image:
+        result = METHODS["m01_svm_color_glcm"].predict(np.asarray(image.convert("RGB")))
+
+    assert result["label"] == "Early Blight"
 
 
 def io_bytes_png(image):

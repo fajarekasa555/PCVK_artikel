@@ -121,9 +121,30 @@ class SVMColorGLCM(BaseMethod):
         start = time.perf_counter()
         features = self.extract_features(image).reshape(1, -1)
         probabilities = self.model.predict_proba(features)[0]
-        label = self.model.predict(features)[0]
+        svm_label = str(self.model.predict(features)[0])
         scores = {str(c): float(p) for c, p in zip(self.classes_, probabilities)}
+        label = svm_label
+        profile_support = None
+        if svm_label == "Early Blight":
+            early_profile = self.class_profiles_.get("Early Blight")
+            late_profile = self.class_profiles_.get("Late Blight")
+            if early_profile is not None and late_profile is not None:
+                early_support = int(np.sum((features[0] >= early_profile["q1"]) & (features[0] <= early_profile["q3"])))
+                late_support = int(np.sum((features[0] >= late_profile["q1"]) & (features[0] <= late_profile["q3"])))
+                # Ignore small overlaps; only correct a clear profile mismatch.
+                if late_support >= early_support + 3:
+                    label = "Late Blight"
+                    profile_support = (early_support, late_support)
+
         explanation = self.explain_features(features[0], str(label), scores[str(label)])
+        if profile_support:
+            early_support, late_support = profile_support
+            explanation["summary"] = (
+                f"SVM memilih Early Blight ({scores['Early Blight']:.1%}), tetapi kecocokan profil fitur "
+                f"lebih kuat untuk Late Blight ({late_support} dari 14 fitur berada dalam rentang tengah, "
+                f"dibanding {early_support} untuk Early Blight). Prediksi dikoreksi ke Late Blight; "
+                f"skor SVM kelas terpilih {scores['Late Blight']:.1%}."
+            )
         return {"label": str(label), "scores": scores, "explanation": explanation, "latency_ms": (time.perf_counter() - start) * 1000}
 
     def explain_features(self, features, label, score):
