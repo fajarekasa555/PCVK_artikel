@@ -215,9 +215,11 @@ function updateDatasetComparison(label) {
       scales: {
         x: {
           grid: { display: false },
-          ticks: { autoSkip: true, maxTicksLimit: 10, maxRotation: 25, minRotation: 0, font: { size: 9 } },
+          title: { display: true, text: 'Fitur', color: '#65705f', font: { size: 10, weight: '600' } },
+          ticks: { autoSkip: true, maxTicksLimit: 14, maxRotation: 40, minRotation: 0, font: { size: 8 } },
         },
         y: {
+          title: { display: true, text: 'Nilai fitur (z-score)', color: '#65705f', font: { size: 10, weight: '600' } },
           grid: { color: (context) => context.tick.value === 0 ? '#aeb8a9' : '#e8ece5' },
           ticks: { maxTicksLimit: 5, font: { size: 9 } },
         },
