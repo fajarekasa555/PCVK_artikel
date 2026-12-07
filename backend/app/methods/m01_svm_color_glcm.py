@@ -85,13 +85,18 @@ class SVMColorGLCM(BaseMethod):
     def pipeline_steps(self, image):
         return [{"name": name, "image_base64": self._image_base64(array)} for name, array in self._steps(image)]
 
-    @classmethod
-    def feature_details(cls, image):
+    def feature_details(self, image):
         """Return named feature values for the explanatory UI."""
-        values = cls.extract_features(image)
+        values = self.extract_features(image)
         names = [f"{channel} {stat}" for channel in "RGB" for stat in ("mean", "std", "skewness")]
         names.extend(["GLCM contrast", "GLCM correlation", "GLCM energy", "GLCM homogeneity", "GLCM entropy"])
-        return [{"name": name, "value": float(value)} for name, value in zip(names, values)]
+        details = [{"name": name, "value": float(value)} for name, value in zip(names, values)]
+        if self.model is not None:
+            scaler = self.model.named_steps["scaler"]
+            standardized = scaler.transform(values.reshape(1, -1))[0]
+            for item, value in zip(details, standardized):
+                item["standardized_value"] = float(value)
+        return details
 
     def fit(self, images, labels) -> None:
         X = np.vstack([self.extract_features(image) for image in images])

@@ -8,6 +8,33 @@ const selected = document.querySelector('#selectedFile');
 const state = document.querySelector('#resultState');
 const status = document.querySelector('#modelStatus');
 const setupNotice = document.querySelector('#setupNotice');
+const featureGrid = document.querySelector('#featureGrid');
+const featurePlot = document.createElement('div');
+featurePlot.id = 'featurePlot';
+featurePlot.className = 'feature-plot';
+featureGrid.before(featurePlot);
+const datasetGalleryPanel = document.createElement('section');
+datasetGalleryPanel.className = 'dataset-gallery';
+datasetGalleryPanel.innerHTML = `
+  <div class="dataset-gallery-head">
+    <div><span class="dataset-gallery-kicker">DATASET / 5 KELAS</span><h3>Pilih citra untuk dianalisis</h3><p>Klik gambar dari dataset, atau unggah foto sendiri di bawah.</p></div>
+    <label class="dataset-gallery-filter">Filter kelas<select id="datasetGalleryFilter"><option value="">Semua kelas</option></select></label>
+  </div>
+  <div id="datasetGalleryGrid" class="dataset-gallery-grid" aria-live="polite"></div>
+  <div class="dataset-gallery-pager">
+    <button id="datasetGalleryPrevious" type="button">Sebelumnya</button>
+    <span id="datasetGalleryCount" class="dataset-gallery-count">Memuat dataset...</span>
+    <button id="datasetGalleryNext" type="button">Berikutnya</button>
+  </div>`;
+document.querySelector('.lab-grid').before(datasetGalleryPanel);
+const datasetGalleryGrid = document.querySelector('#datasetGalleryGrid');
+const datasetGalleryFilter = document.querySelector('#datasetGalleryFilter');
+const datasetGalleryCount = document.querySelector('#datasetGalleryCount');
+const datasetGalleryPrevious = document.querySelector('#datasetGalleryPrevious');
+const datasetGalleryNext = document.querySelector('#datasetGalleryNext');
+const datasetGalleryPageSize = 20;
+let datasetGalleryItems = [];
+let datasetGalleryPage = 0;
 let file = null;
 let modelReady = false;
 let previewUrl = null;
@@ -30,11 +57,70 @@ function startHeroRotation() {
   }
 }
 
+function updateDatasetGallery() {
+  const selectedClass = datasetGalleryFilter.value;
+  const filtered = selectedClass
+    ? datasetGalleryItems.filter((item) => item.label === selectedClass)
+    : datasetGalleryItems;
+  const pageCount = Math.max(1, Math.ceil(filtered.length / datasetGalleryPageSize));
+  datasetGalleryPage = Math.min(datasetGalleryPage, pageCount - 1);
+  const start = datasetGalleryPage * datasetGalleryPageSize;
+  const visible = filtered.slice(start, start + datasetGalleryPageSize);
+  datasetGalleryGrid.replaceChildren(...visible.map((item) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'dataset-gallery-card';
+    card.dataset.image = item.image;
+    card.dataset.label = item.label;
+    card.dataset.id = item.id;
+    card.setAttribute('aria-label', `Pilih ${item.id}, kelas ${item.label}`);
+    const image = document.createElement('img');
+    image.src = item.image;
+    image.alt = '';
+    image.loading = 'lazy';
+    const caption = document.createElement('span');
+    caption.className = 'dataset-gallery-caption';
+    const label = document.createElement('b');
+    label.textContent = item.label;
+    const id = document.createElement('small');
+    id.textContent = item.id;
+    caption.append(label, id);
+    card.append(image, caption);
+    return card;
+  }));
+  datasetGalleryCount.textContent = filtered.length
+    ? `Menampilkan ${start + 1}-${start + visible.length} dari ${filtered.length} citra`
+    : 'Tidak ada citra untuk kelas ini';
+  datasetGalleryPrevious.disabled = datasetGalleryPage === 0;
+  datasetGalleryNext.disabled = datasetGalleryPage >= pageCount - 1;
+}
+
+async function loadDatasetGallery() {
+  const response = await fetch('/dataset-gallery/manifest.json');
+  if (!response.ok) throw new Error(`Dataset galeri gagal dimuat (${response.status}).`);
+  const manifest = await response.json();
+  if (!Array.isArray(manifest.classes) || !Array.isArray(manifest.items)) {
+    throw new Error('Format manifest galeri tidak valid.');
+  }
+  datasetGalleryItems = manifest.items;
+  for (const label of manifest.classes) {
+    const option = document.createElement('option');
+    option.value = label;
+    option.textContent = label;
+    datasetGalleryFilter.append(option);
+  }
+  updateDatasetGallery();
+}
+
 document.addEventListener('visibilitychange', startHeroRotation);
 showHeroSlide(0);
 startHeroRotation();
+loadDatasetGallery().catch((error) => {
+  datasetGalleryGrid.textContent = error.message;
+  datasetGalleryCount.textContent = 'Galeri tidak tersedia';
+});
 
-const revealTargets = document.querySelectorAll('.step-card, .sample-card, .formula-card, .research-stats > div, .process-card');
+const revealTargets = document.querySelectorAll('.step-card, .formula-card, .research-stats > div, .process-card');
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
@@ -92,6 +178,7 @@ function selectFile(candidate) {
   selected.textContent = file.name;
   analyze.disabled = !modelReady;
   resetButton.disabled = false;
+  document.querySelectorAll('.dataset-gallery-card.selected').forEach((card) => card.classList.remove('selected'));
   clearResult();
 }
 
@@ -106,7 +193,7 @@ function resetExperiment() {
   selected.textContent = 'Belum ada gambar dipilih';
   analyze.disabled = !modelReady;
   resetButton.disabled = true;
-  document.querySelectorAll('.sample-card').forEach((card) => card.classList.remove('selected'));
+  document.querySelectorAll('.dataset-gallery-card.selected').forEach((card) => card.classList.remove('selected'));
   clearResult();
   state.textContent = 'MENUNGGU CITRA';
 }
@@ -129,22 +216,62 @@ function showError(message) {
   state.className = 'result-state';
 }
 
+function renderFeaturePlot(features) {
+  if (!features.length || features.some((feature) => !Number.isFinite(feature.standardized_value))) {
+    featurePlot.textContent = 'Plot membutuhkan nilai terstandarisasi dari backend. Perbarui backend lalu coba lagi.';
+    featurePlot.setAttribute('role', 'status');
+    featureGrid.hidden = false;
+    return;
+  }
+
+  const maxZ = 4;
+  const center = 120;
+  const halfWidth = 104;
+  const ticks = [-4, -2, 0, 2, 4];
+  featurePlot.innerHTML = features.map((feature, index) => {
+    const z = Number(feature.standardized_value);
+    const clampedZ = Math.max(-maxZ, Math.min(maxZ, z));
+    const position = center + (clampedZ / maxZ) * halfWidth;
+    const color = feature.name.startsWith('GLCM') ? '#b77b50' : '#648650';
+    const axis = ticks.map((tick) => {
+      const x = center + (tick / maxZ) * halfWidth;
+      return `<line x1="${x}" y1="23" x2="${x}" y2="33" stroke="${tick === 0 ? '#99a58f' : '#dfe5da'}"/><text x="${x}" y="48" text-anchor="middle" fill="#82907d" font-size="8">${tick > 0 ? '+' : ''}${tick}</text>`;
+    }).join('');
+    return `<article class="feature-chart-card${feature.name.startsWith('GLCM') ? ' texture' : ''}"><div class="feature-chart-heading"><b>${feature.name}</b><span>${Number(feature.value).toFixed(4)}</span></div><svg role="img" aria-label="${feature.name}, z-score ${z.toFixed(2)}" viewBox="0 0 240 54"><line x1="${center - halfWidth}" y1="28" x2="${center + halfWidth}" y2="28" stroke="#e5e9e0" stroke-width="2"/>${axis}<line x1="${center}" y1="28" x2="${position}" y2="28" stroke="${color}" stroke-width="4" stroke-linecap="round"/><circle cx="${position}" cy="28" r="5" fill="${color}"><title>${feature.name}: z-score ${z.toFixed(2)}</title></circle></svg><small>Z-score: ${z > 0 ? '+' : ''}${z.toFixed(2)} · 0 = rata-rata data latih</small></article>`;
+  }).join('');
+  featureGrid.hidden = true;
+  document.querySelector('.feature-results .pipeline-title span:first-child').textContent = 'PLOT 14 FITUR';
+  document.querySelector('.feature-results .pipeline-title span:last-child').textContent = '1 grafik per fitur';
+}
+
 input.addEventListener('change', () => selectFile(input.files[0]));
 resetButton.addEventListener('click', resetExperiment);
 document.querySelector('#browseButton').addEventListener('click', () => input.click());
-document.querySelectorAll('.sample-card').forEach((card) => {
-  card.addEventListener('click', async () => {
-    try {
-      const response = await fetch(card.dataset.sample);
-      if (!response.ok) throw new Error('Contoh gambar tidak dapat dimuat.');
-      const blob = await response.blob();
-      const filename = card.dataset.sample.split('/').pop();
-      selectFile(new File([blob], filename, { type: blob.type || 'image/jpeg' }));
-      document.querySelectorAll('.sample-card').forEach((item) => item.classList.toggle('selected', item === card));
-    } catch (error) {
-      showError(error.message);
-    }
-  });
+datasetGalleryGrid.addEventListener('click', async (event) => {
+  const card = event.target.closest('.dataset-gallery-card');
+  if (!card) return;
+  try {
+    const response = await fetch(card.dataset.image);
+    if (!response.ok) throw new Error('Citra dataset tidak dapat dimuat.');
+    const blob = await response.blob();
+    const filename = card.dataset.image.split('/').pop();
+    selectFile(new File([blob], filename, { type: blob.type || 'image/jpeg' }));
+    card.classList.add('selected');
+  } catch (error) {
+    showError(error.message);
+  }
+});
+datasetGalleryFilter.addEventListener('change', () => {
+  datasetGalleryPage = 0;
+  updateDatasetGallery();
+});
+datasetGalleryPrevious.addEventListener('click', () => {
+  datasetGalleryPage -= 1;
+  updateDatasetGallery();
+});
+datasetGalleryNext.addEventListener('click', () => {
+  datasetGalleryPage += 1;
+  updateDatasetGallery();
 });
 dropzone.addEventListener('click', (event) => {
   if (event.target.closest('button')) return;
@@ -198,10 +325,11 @@ analyze.addEventListener('click', async () => {
     const steps = pipelineData.steps || [];
     document.querySelector('#pipelineCount').textContent = `${steps.length} tahap`;
     document.querySelector('#pipelineSteps').innerHTML = steps.map((step) => `<div class="pipeline-step"><img src="${step.image_base64}" alt="${step.name}"><span>${step.name}</span></div>`).join('');
-    document.querySelector('#featureGrid').innerHTML = (pipelineData.features || []).map((feature) => {
-      const glcm = feature.name.startsWith('GLCM');
-      return `<div class="feature-value${glcm ? ' glcm' : ''}"><span>${feature.name}</span><b>${feature.value.toFixed(4)}</b></div>`;
-    }).join('');
+    const extractedFeatures = pipelineData.features || [];
+    renderFeaturePlot(extractedFeatures);
+    featureGrid.innerHTML = extractedFeatures.map((feature) =>
+      `<div class="feature-value"><span>${feature.name}</span><b>${feature.value.toFixed(4)}</b></div>`
+    ).join('');
     document.querySelector('#resultContent').hidden = false;
     state.textContent = 'SELESAI';
     state.className = 'result-state success';

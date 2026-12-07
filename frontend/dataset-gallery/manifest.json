@@ -1,0 +1,1262 @@
+{
+  "total": 250,
+  "classes": [
+    "Bacterial Spot",
+    "Yellow Leaf Curl Virus",
+    "Early Blight",
+    "Late Blight",
+    "Healthy"
+  ],
+  "items": [
+    {
+      "id": "bacterial-spot-045",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-045.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-049",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-049.jpg"
+    },
+    {
+      "id": "late-blight-035",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-035.jpg"
+    },
+    {
+      "id": "early-blight-024",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-024.jpg"
+    },
+    {
+      "id": "early-blight-022",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-022.jpg"
+    },
+    {
+      "id": "late-blight-018",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-018.jpg"
+    },
+    {
+      "id": "bacterial-spot-010",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-010.jpg"
+    },
+    {
+      "id": "late-blight-027",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-027.jpg"
+    },
+    {
+      "id": "late-blight-048",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-048.jpg"
+    },
+    {
+      "id": "early-blight-014",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-014.jpg"
+    },
+    {
+      "id": "bacterial-spot-004",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-004.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-002",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-002.jpg"
+    },
+    {
+      "id": "bacterial-spot-016",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-016.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-040",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-040.jpg"
+    },
+    {
+      "id": "healthy-010",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-010.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-036",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-036.jpg"
+    },
+    {
+      "id": "early-blight-016",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-016.jpg"
+    },
+    {
+      "id": "bacterial-spot-022",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-022.jpg"
+    },
+    {
+      "id": "early-blight-004",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-004.jpg"
+    },
+    {
+      "id": "early-blight-006",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-006.jpg"
+    },
+    {
+      "id": "healthy-001",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-001.jpg"
+    },
+    {
+      "id": "healthy-044",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-044.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-012",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-012.jpg"
+    },
+    {
+      "id": "bacterial-spot-030",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-030.jpg"
+    },
+    {
+      "id": "early-blight-027",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-027.jpg"
+    },
+    {
+      "id": "healthy-023",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-023.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-023",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-023.jpg"
+    },
+    {
+      "id": "bacterial-spot-046",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-046.jpg"
+    },
+    {
+      "id": "late-blight-025",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-025.jpg"
+    },
+    {
+      "id": "healthy-014",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-014.jpg"
+    },
+    {
+      "id": "early-blight-005",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-005.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-046",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-046.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-017",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-017.jpg"
+    },
+    {
+      "id": "late-blight-015",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-015.jpg"
+    },
+    {
+      "id": "healthy-049",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-049.jpg"
+    },
+    {
+      "id": "late-blight-050",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-050.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-029",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-029.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-030",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-030.jpg"
+    },
+    {
+      "id": "bacterial-spot-013",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-013.jpg"
+    },
+    {
+      "id": "late-blight-047",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-047.jpg"
+    },
+    {
+      "id": "early-blight-050",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-050.jpg"
+    },
+    {
+      "id": "bacterial-spot-028",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-028.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-032",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-032.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-050",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-050.jpg"
+    },
+    {
+      "id": "healthy-035",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-035.jpg"
+    },
+    {
+      "id": "bacterial-spot-011",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-011.jpg"
+    },
+    {
+      "id": "early-blight-034",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-034.jpg"
+    },
+    {
+      "id": "early-blight-025",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-025.jpg"
+    },
+    {
+      "id": "bacterial-spot-043",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-043.jpg"
+    },
+    {
+      "id": "healthy-024",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-024.jpg"
+    },
+    {
+      "id": "early-blight-012",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-012.jpg"
+    },
+    {
+      "id": "early-blight-021",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-021.jpg"
+    },
+    {
+      "id": "late-blight-004",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-004.jpg"
+    },
+    {
+      "id": "early-blight-031",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-031.jpg"
+    },
+    {
+      "id": "bacterial-spot-005",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-005.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-003",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-003.jpg"
+    },
+    {
+      "id": "healthy-042",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-042.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-024",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-024.jpg"
+    },
+    {
+      "id": "healthy-019",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-019.jpg"
+    },
+    {
+      "id": "bacterial-spot-006",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-006.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-011",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-011.jpg"
+    },
+    {
+      "id": "early-blight-036",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-036.jpg"
+    },
+    {
+      "id": "early-blight-039",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-039.jpg"
+    },
+    {
+      "id": "early-blight-026",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-026.jpg"
+    },
+    {
+      "id": "healthy-032",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-032.jpg"
+    },
+    {
+      "id": "bacterial-spot-031",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-031.jpg"
+    },
+    {
+      "id": "healthy-005",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-005.jpg"
+    },
+    {
+      "id": "bacterial-spot-047",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-047.jpg"
+    },
+    {
+      "id": "healthy-022",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-022.jpg"
+    },
+    {
+      "id": "bacterial-spot-003",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-003.jpg"
+    },
+    {
+      "id": "late-blight-007",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-007.jpg"
+    },
+    {
+      "id": "late-blight-010",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-010.jpg"
+    },
+    {
+      "id": "healthy-003",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-003.jpg"
+    },
+    {
+      "id": "early-blight-007",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-007.jpg"
+    },
+    {
+      "id": "late-blight-003",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-003.jpg"
+    },
+    {
+      "id": "healthy-050",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-050.jpg"
+    },
+    {
+      "id": "bacterial-spot-048",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-048.jpg"
+    },
+    {
+      "id": "healthy-012",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-012.jpg"
+    },
+    {
+      "id": "late-blight-022",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-022.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-028",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-028.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-035",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-035.jpg"
+    },
+    {
+      "id": "bacterial-spot-039",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-039.jpg"
+    },
+    {
+      "id": "late-blight-008",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-008.jpg"
+    },
+    {
+      "id": "bacterial-spot-014",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-014.jpg"
+    },
+    {
+      "id": "healthy-002",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-002.jpg"
+    },
+    {
+      "id": "healthy-036",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-036.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-015",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-015.jpg"
+    },
+    {
+      "id": "bacterial-spot-034",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-034.jpg"
+    },
+    {
+      "id": "bacterial-spot-001",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-001.jpg"
+    },
+    {
+      "id": "late-blight-031",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-031.jpg"
+    },
+    {
+      "id": "late-blight-019",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-019.jpg"
+    },
+    {
+      "id": "healthy-004",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-004.jpg"
+    },
+    {
+      "id": "bacterial-spot-038",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-038.jpg"
+    },
+    {
+      "id": "early-blight-001",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-001.jpg"
+    },
+    {
+      "id": "late-blight-033",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-033.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-033",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-033.jpg"
+    },
+    {
+      "id": "bacterial-spot-035",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-035.jpg"
+    },
+    {
+      "id": "early-blight-023",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-023.jpg"
+    },
+    {
+      "id": "healthy-025",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-025.jpg"
+    },
+    {
+      "id": "healthy-028",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-028.jpg"
+    },
+    {
+      "id": "early-blight-020",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-020.jpg"
+    },
+    {
+      "id": "early-blight-029",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-029.jpg"
+    },
+    {
+      "id": "healthy-017",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-017.jpg"
+    },
+    {
+      "id": "healthy-013",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-013.jpg"
+    },
+    {
+      "id": "healthy-046",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-046.jpg"
+    },
+    {
+      "id": "bacterial-spot-033",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-033.jpg"
+    },
+    {
+      "id": "early-blight-032",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-032.jpg"
+    },
+    {
+      "id": "late-blight-023",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-023.jpg"
+    },
+    {
+      "id": "early-blight-013",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-013.jpg"
+    },
+    {
+      "id": "bacterial-spot-049",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-049.jpg"
+    },
+    {
+      "id": "healthy-021",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-021.jpg"
+    },
+    {
+      "id": "early-blight-047",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-047.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-027",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-027.jpg"
+    },
+    {
+      "id": "healthy-020",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-020.jpg"
+    },
+    {
+      "id": "healthy-011",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-011.jpg"
+    },
+    {
+      "id": "healthy-039",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-039.jpg"
+    },
+    {
+      "id": "healthy-040",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-040.jpg"
+    },
+    {
+      "id": "early-blight-041",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-041.jpg"
+    },
+    {
+      "id": "bacterial-spot-020",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-020.jpg"
+    },
+    {
+      "id": "early-blight-049",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-049.jpg"
+    },
+    {
+      "id": "early-blight-011",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-011.jpg"
+    },
+    {
+      "id": "healthy-026",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-026.jpg"
+    },
+    {
+      "id": "late-blight-038",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-038.jpg"
+    },
+    {
+      "id": "late-blight-028",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-028.jpg"
+    },
+    {
+      "id": "early-blight-033",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-033.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-016",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-016.jpg"
+    },
+    {
+      "id": "healthy-009",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-009.jpg"
+    },
+    {
+      "id": "healthy-016",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-016.jpg"
+    },
+    {
+      "id": "late-blight-032",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-032.jpg"
+    },
+    {
+      "id": "early-blight-045",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-045.jpg"
+    },
+    {
+      "id": "early-blight-010",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-010.jpg"
+    },
+    {
+      "id": "early-blight-035",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-035.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-014",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-014.jpg"
+    },
+    {
+      "id": "healthy-043",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-043.jpg"
+    },
+    {
+      "id": "late-blight-044",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-044.jpg"
+    },
+    {
+      "id": "bacterial-spot-037",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-037.jpg"
+    },
+    {
+      "id": "late-blight-041",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-041.jpg"
+    },
+    {
+      "id": "early-blight-002",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-002.jpg"
+    },
+    {
+      "id": "early-blight-028",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-028.jpg"
+    },
+    {
+      "id": "late-blight-036",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-036.jpg"
+    },
+    {
+      "id": "early-blight-046",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-046.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-005",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-005.jpg"
+    },
+    {
+      "id": "bacterial-spot-017",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-017.jpg"
+    },
+    {
+      "id": "late-blight-012",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-012.jpg"
+    },
+    {
+      "id": "early-blight-003",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-003.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-031",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-031.jpg"
+    },
+    {
+      "id": "healthy-033",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-033.jpg"
+    },
+    {
+      "id": "late-blight-026",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-026.jpg"
+    },
+    {
+      "id": "bacterial-spot-015",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-015.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-034",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-034.jpg"
+    },
+    {
+      "id": "healthy-018",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-018.jpg"
+    },
+    {
+      "id": "early-blight-043",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-043.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-020",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-020.jpg"
+    },
+    {
+      "id": "late-blight-021",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-021.jpg"
+    },
+    {
+      "id": "early-blight-019",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-019.jpg"
+    },
+    {
+      "id": "late-blight-016",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-016.jpg"
+    },
+    {
+      "id": "healthy-045",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-045.jpg"
+    },
+    {
+      "id": "early-blight-037",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-037.jpg"
+    },
+    {
+      "id": "bacterial-spot-044",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-044.jpg"
+    },
+    {
+      "id": "late-blight-006",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-006.jpg"
+    },
+    {
+      "id": "bacterial-spot-019",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-019.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-019",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-019.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-004",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-004.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-041",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-041.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-045",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-045.jpg"
+    },
+    {
+      "id": "bacterial-spot-042",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-042.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-044",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-044.jpg"
+    },
+    {
+      "id": "late-blight-013",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-013.jpg"
+    },
+    {
+      "id": "early-blight-017",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-017.jpg"
+    },
+    {
+      "id": "healthy-006",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-006.jpg"
+    },
+    {
+      "id": "late-blight-049",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-049.jpg"
+    },
+    {
+      "id": "bacterial-spot-026",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-026.jpg"
+    },
+    {
+      "id": "healthy-038",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-038.jpg"
+    },
+    {
+      "id": "late-blight-042",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-042.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-025",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-025.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-009",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-009.jpg"
+    },
+    {
+      "id": "late-blight-020",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-020.jpg"
+    },
+    {
+      "id": "late-blight-043",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-043.jpg"
+    },
+    {
+      "id": "bacterial-spot-018",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-018.jpg"
+    },
+    {
+      "id": "bacterial-spot-050",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-050.jpg"
+    },
+    {
+      "id": "early-blight-048",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-048.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-043",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-043.jpg"
+    },
+    {
+      "id": "late-blight-009",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-009.jpg"
+    },
+    {
+      "id": "late-blight-011",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-011.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-026",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-026.jpg"
+    },
+    {
+      "id": "early-blight-042",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-042.jpg"
+    },
+    {
+      "id": "bacterial-spot-021",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-021.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-047",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-047.jpg"
+    },
+    {
+      "id": "bacterial-spot-032",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-032.jpg"
+    },
+    {
+      "id": "early-blight-038",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-038.jpg"
+    },
+    {
+      "id": "early-blight-018",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-018.jpg"
+    },
+    {
+      "id": "late-blight-037",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-037.jpg"
+    },
+    {
+      "id": "bacterial-spot-012",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-012.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-018",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-018.jpg"
+    },
+    {
+      "id": "healthy-027",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-027.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-039",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-039.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-042",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-042.jpg"
+    },
+    {
+      "id": "bacterial-spot-025",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-025.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-048",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-048.jpg"
+    },
+    {
+      "id": "healthy-031",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-031.jpg"
+    },
+    {
+      "id": "healthy-041",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-041.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-037",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-037.jpg"
+    },
+    {
+      "id": "late-blight-046",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-046.jpg"
+    },
+    {
+      "id": "healthy-030",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-030.jpg"
+    },
+    {
+      "id": "bacterial-spot-040",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-040.jpg"
+    },
+    {
+      "id": "healthy-015",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-015.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-038",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-038.jpg"
+    },
+    {
+      "id": "healthy-034",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-034.jpg"
+    },
+    {
+      "id": "late-blight-029",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-029.jpg"
+    },
+    {
+      "id": "bacterial-spot-041",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-041.jpg"
+    },
+    {
+      "id": "healthy-007",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-007.jpg"
+    },
+    {
+      "id": "late-blight-045",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-045.jpg"
+    },
+    {
+      "id": "bacterial-spot-002",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-002.jpg"
+    },
+    {
+      "id": "healthy-008",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-008.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-022",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-022.jpg"
+    },
+    {
+      "id": "late-blight-001",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-001.jpg"
+    },
+    {
+      "id": "early-blight-015",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-015.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-007",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-007.jpg"
+    },
+    {
+      "id": "early-blight-008",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-008.jpg"
+    },
+    {
+      "id": "healthy-037",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-037.jpg"
+    },
+    {
+      "id": "late-blight-030",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-030.jpg"
+    },
+    {
+      "id": "late-blight-017",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-017.jpg"
+    },
+    {
+      "id": "late-blight-034",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-034.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-001",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-001.jpg"
+    },
+    {
+      "id": "early-blight-044",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-044.jpg"
+    },
+    {
+      "id": "healthy-048",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-048.jpg"
+    },
+    {
+      "id": "late-blight-005",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-005.jpg"
+    },
+    {
+      "id": "early-blight-030",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-030.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-010",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-010.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-006",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-006.jpg"
+    },
+    {
+      "id": "bacterial-spot-024",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-024.jpg"
+    },
+    {
+      "id": "bacterial-spot-008",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-008.jpg"
+    },
+    {
+      "id": "bacterial-spot-009",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-009.jpg"
+    },
+    {
+      "id": "early-blight-009",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-009.jpg"
+    },
+    {
+      "id": "late-blight-002",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-002.jpg"
+    },
+    {
+      "id": "bacterial-spot-023",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-023.jpg"
+    },
+    {
+      "id": "early-blight-040",
+      "label": "Early Blight",
+      "image": "/dataset-gallery/images/early-blight-040.jpg"
+    },
+    {
+      "id": "healthy-029",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-029.jpg"
+    },
+    {
+      "id": "healthy-047",
+      "label": "Healthy",
+      "image": "/dataset-gallery/images/healthy-047.jpg"
+    },
+    {
+      "id": "late-blight-024",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-024.jpg"
+    },
+    {
+      "id": "bacterial-spot-027",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-027.jpg"
+    },
+    {
+      "id": "late-blight-039",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-039.jpg"
+    },
+    {
+      "id": "bacterial-spot-036",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-036.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-008",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-008.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-013",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-013.jpg"
+    },
+    {
+      "id": "yellow-leaf-curl-virus-021",
+      "label": "Yellow Leaf Curl Virus",
+      "image": "/dataset-gallery/images/yellow-leaf-curl-virus-021.jpg"
+    },
+    {
+      "id": "late-blight-040",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-040.jpg"
+    },
+    {
+      "id": "bacterial-spot-007",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-007.jpg"
+    },
+    {
+      "id": "bacterial-spot-029",
+      "label": "Bacterial Spot",
+      "image": "/dataset-gallery/images/bacterial-spot-029.jpg"
+    },
+    {
+      "id": "late-blight-014",
+      "label": "Late Blight",
+      "image": "/dataset-gallery/images/late-blight-014.jpg"
+    }
+  ]
+}
